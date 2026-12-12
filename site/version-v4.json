@@ -39,8 +39,8 @@
       },
       "injector": {
         "workshopId": "3809356665",
-        "version": "0.3.8",
-        "manifestSha256": "a449bc73f0d09e82f45c88ffde844e3858e9a22f95fa5e89fe0eca05beab1069"
+        "version": "0.5.1",
+        "manifestSha256": "442c545c79eaf87c46c92f0b9237994b9b812b36ba22b6fbe27b8983b8978321"
       }
     },
     "beta": {
