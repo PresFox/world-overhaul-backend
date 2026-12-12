@@ -28,6 +28,8 @@ version-v4.json is the schema-4 catalogue for updater-capable launchers. Each
 branch adds injector {workshopId, version, manifestSha256}. All three empty
 strings mean that injector package has not been released; otherwise all three
 must be valid. Injector and game-component releases are independent.
+Stable and Beta can share a launcher Workshop ID when the version and
+manifest SHA-256 match exactly. Component IDs remain distinct from launcher IDs.
 
 version.json remains the schema-3 projection for older launchers. Preserve all
 shared fields and component metadata; omit only branch injector entries. New

@@ -106,14 +106,20 @@ def validate_branches(branches, allow_unassigned=False):
 
 
 def validate_v4_branches(branches, allow_unassigned=False):
-    """Schema 4 catalogue: the schema 3 components plus one independent injector package per branch."""
+    """Schema 4 branches may share an identical launcher package."""
     require(type(branches) is dict and set(branches) == {'stable', 'beta'}, "Expected stable and beta branches")
     ids = set()
     for entry in branches.values():
         require(type(entry) is dict and set(entry) == {'components', 'injector'}, "Invalid branch fields")
         draft = allow_unassigned or draft_branch(entry['components'], False)
         validate_components(entry['components'], ids, draft)
-        validate_branch_injector(entry['injector'], ids)
+    # Reserve every component ID first. A shared launcher is one package
+    # only when its ID, version and manifest digest all agree.
+    stable = branches['stable']['injector']
+    beta = branches['beta']['injector']
+    validate_branch_injector(stable, ids)
+    if beta != stable:
+        validate_branch_injector(beta, ids)
 
 
 def runtime_workshop_ids(feed):

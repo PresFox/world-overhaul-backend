@@ -74,9 +74,9 @@
         }
       },
       "injector": {
-        "workshopId": "3809357031",
-        "version": "0.1.8",
-        "manifestSha256": "352abb5eeb981ec5f63b42a9720392674db574f6ad2234266bf7867d0d8ec818"
+        "workshopId": "3809356665",
+        "version": "0.5.1",
+        "manifestSha256": "442c545c79eaf87c46c92f0b9237994b9b812b36ba22b6fbe27b8983b8978321"
       }
     }
   },

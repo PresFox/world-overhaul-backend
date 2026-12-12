@@ -199,9 +199,18 @@ class VersionV4(unittest.TestCase):
         assigned['branches']['beta']['injector']['workshopId'] = '18446744073709551615'
         validate_version_v4(assigned)
 
-    def test_injector_ids_are_distinct_runtime_packages(self):
-        for branch, value in (('beta', '50'), ('stable', '10'),
-                              ('beta', '20')):
+    def test_same_launcher_can_serve_both_branches(self):
+        feed = v4_fixture()
+        stable = feed['branches']['stable']['injector']
+        feed['branches']['beta']['injector'] = dict(stable)
+        validate_version_v4(feed)
+        for field, value in (('version', '0.2.0'), ('manifestSha256', 'd' * 64)):
+            feed['branches']['beta']['injector'] = {**stable, field: value}
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                validate_version_v4(feed)
+
+    def test_injector_ids_cannot_overlap_component_ids(self):
+        for branch, value in (('stable', '10'), ('beta', '20')):
             feed = v4_fixture(); feed['branches'][branch]['injector']['workshopId'] = value
             with self.subTest(branch=branch, value=value), self.assertRaises(ValueError):
                 validate_version_v4(feed)
