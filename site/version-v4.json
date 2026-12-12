@@ -39,8 +39,8 @@
       },
       "injector": {
         "workshopId": "3809356665",
-        "version": "0.5.1",
-        "manifestSha256": "442c545c79eaf87c46c92f0b9237994b9b812b36ba22b6fbe27b8983b8978321"
+        "version": "0.5.2",
+        "manifestSha256": "1cfcba12587441567e6ee180494fc1d9a0cec06f6827d5f016c98a27d3540f93"
       }
     },
     "beta": {
@@ -75,8 +75,8 @@
       },
       "injector": {
         "workshopId": "3809356665",
-        "version": "0.5.1",
-        "manifestSha256": "442c545c79eaf87c46c92f0b9237994b9b812b36ba22b6fbe27b8983b8978321"
+        "version": "0.5.2",
+        "manifestSha256": "1cfcba12587441567e6ee180494fc1d9a0cec06f6827d5f016c98a27d3540f93"
       }
     }
   },
